@@ -6,25 +6,25 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN MIF Liner Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the material liner closing on a premagnetised
-target, the two implosion-velocity branches the configuration model
-distinguishes, and the mechanical/liquid liner classes. The branch
-artwork follows the cited assessment: the slow material-liner branch is
-of order 10^2 m/s, contrasted with the 10^3-10^4 m/s fast metal-shell
-branch. The right-hand text panel states only facts backed by the
-repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the two implosion-velocity branches the
+configuration model distinguishes and the mechanical/liquid liner
+classes. The branch artwork follows the cited assessment: the slow
+material-liner branch is of order 10^2 m/s, contrasted with the
+10^3-10^4 m/s fast metal-shell branch. The right-hand text panel states
+only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the material liner closing on its
-  premagnetised target (used by ``README.md``).
 - ``repo_header_velocity_branches.png`` — the two velocity branches
   with the declared advisory bound.
 - ``repo_header_liner_classes.png`` — mechanical shell beside liquid
   liner, both carrying a premagnetised target.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -245,100 +245,6 @@ def _liner_ring(
                 lw=1.45,
                 alpha=0.76,
             )
-
-
-def generate_liner_closing() -> None:
-    """Generate ``repo_header.png``: the liner closing on the target."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.9, 2.9)
-    ax.set_ylim(-1.45, 1.45)
-    ax.set_aspect("equal")
-
-    theta = np.linspace(0.0, 2.0 * np.pi, 300)
-
-    _core_glow(ax, 0.0, 0.0, 0.34, 1.0)
-    ax.plot(
-        0.32 * np.cos(theta),
-        0.32 * np.sin(theta),
-        color=CYAN,
-        lw=1.7,
-        alpha=0.95,
-    )
-    for radius, count in ((0.0, 1), (0.17, 6)):
-        for index in range(count):
-            angle = 2.0 * np.pi * index / max(count, 1)
-            ax.plot(
-                radius * np.cos(angle),
-                radius * np.sin(angle),
-                "o",
-                color=MAGENTA,
-                ms=4,
-                alpha=0.9,
-            )
-    ax.text(
-        0.0,
-        -0.56,
-        "premagnetised target",
-        color=MAGENTA,
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    _liner_ring(ax, 0.0, 0.0, 0.86, 0.20, segments=24)
-    ax.text(
-        1.28,
-        0.86,
-        "material liner",
-        color="#8899aa",
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    for index in range(16):
-        angle = 2.0 * np.pi * index / 16
-        outer = (0.80 * np.cos(angle), 0.80 * np.sin(angle))
-        inner = (0.60 * np.cos(angle), 0.60 * np.sin(angle))
-        ax.annotate(
-            "",
-            xy=inner,
-            xytext=outer,
-            arrowprops={"arrowstyle": "->", "color": PROBE, "lw": 1.2, "alpha": 0.85},
-        )
-    ax.text(
-        -2.62,
-        1.24,
-        "slow branch · of order 10² m/s",
-        color=PROBE,
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.95,
-    )
-    ax.text(
-        -2.62,
-        0.98,
-        "milliseconds, not nanoseconds",
-        color="#667799",
-        fontsize=7.5,
-        fontfamily="monospace",
-        alpha=0.9,
-    )
-
-    ax.text(
-        0.0,
-        -1.32,
-        "matter compresses the magnetised plasma · LA-7686-MS (1979)",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Matter As The Compressor")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_velocity_branches() -> None:
@@ -610,6 +516,5 @@ def generate_liner_classes() -> None:
 
 
 if __name__ == "__main__":
-    generate_liner_closing()
     generate_velocity_branches()
     generate_liner_classes()
