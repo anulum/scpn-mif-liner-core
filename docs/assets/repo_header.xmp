@@ -29,7 +29,7 @@ SCPN-MIF-LINER-CORE — README illustration metadata
           <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
-      <dc:identifier>urn:sha256:13326b1c73c127c71a83ebe074ec02f6b33e8bd1b1f4de7d36f54f2c1d8bd571</dc:identifier>
+      <dc:identifier>urn:sha256:c08f9ef49e40ce53305104060c141624593e974c01a82650657209346cba88c1</dc:identifier>
       <dc:source>Original illustration urn:sha256:535df3918065c8391cbf4abb60aac59c5ac46ddd2dc00eccc475dcf8e17afec5. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
