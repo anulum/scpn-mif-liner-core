@@ -35,6 +35,9 @@ SCPN MIF Liner Core — CHANGELOG
 
 ### Added
 
+- The text and data mining reservation of the README is also in a root
+  `NOTICE` file, with its REUSE sidecar, as in the group's other
+  repositories.
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
   a DOI badge for the concept DOI `10.5281/zenodo.24912828`, a citation paragraph naming
   the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds
