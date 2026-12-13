@@ -16,7 +16,7 @@ followed by the evidence record of each implemented capability.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, `tests/` and `benchmarks/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests benchmarks conftest.py` | zero errors, strict mode |
@@ -27,7 +27,7 @@ followed by the evidence record of each implemented capability.
 | Licensing | `reuse lint` | REUSE 3.x compliance of the full tree |
 | Workflow lint | `actionlint` | all files under `.github/workflows/` |
 | Workflow modularity | `python3 tools/audit_workflows.py` | distributed workflow inventory: single ownership per job, coordinator/gate contract, action pinning, size ceilings |
-| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated device model of the anchor; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
+| Installed wheel (CI only) | `python -I tools/installed_package_check.py --mode base\|cad --checkout <checkout>` in clean environments holding the built wheel with the kernel library (base) or with the CAD extra (cad) | package imported from site-packages, `py.typed` shipped, metadata version and kernel requirement, configuration round trip, deterministic level-0 record and tessellated device model of the anchor; base must raise `CadUnavailableError` for a CAD request, cad must build a B-rep model with its STEP digest |
 | Documentation | `python3 tools/preflight.py --only docs` | UTF-8 readability and relative-link integrity of every Markdown file |
 | Orchestrated | `python3 tools/preflight.py` | fail-closed run of all gates above |
 
@@ -45,7 +45,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
@@ -287,7 +287,6 @@ Evidence record of the `device_3d_model` capability
 (`computational_prototype`; design record: `docs/adr/0006-device-3d-and-cad-models.md`).
 Consumer contract, written from this repository's own code:
 `docs/DEVICE_3D_MODEL_CONTRACT.md`.
-
 
 What is exercised, all under the 100 % statement-and-branch coverage gate:
 

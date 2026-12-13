@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (SI units; the configuration carries
 the implosion velocity in kilometres per second):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/implosion.py` | annular shell mass `rho pi ((r + d)^2 - r^2) l`, kinetic energy at the declared velocity, drive pressure `B^2 / 2 mu0`, characteristic time `r_0 / v` | `* /` |
 | `physics/compression.py` | flux-compressed field `B_0 (r_0 / r)^2`, compressed density ratio `(r_0 / r)^2`, adiabatic temperature ratio `(r_0 / r)^(2 (gamma - 1))` | `* /`, **one real power** |
 | `physics/level0.py` | the composed record with canonical bytes and SHA-256 digest | composition, JSON serialisation |
@@ -50,14 +50,14 @@ and 2000 records, 3 warm-up passes, 20 timed passes.
 ### `closed_forms` (shell mass, drive pressure, compressed field, density ratio and temperature ratio per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.072 | 4.474 | 4.618 | 3.204 | 325573 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 58.784 | 78.226 | 81.773 | 60.678 | 17011 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

@@ -17,7 +17,7 @@ from the code rather than from a template. Design record:
 ## The two tiers
 
 | Tier | Record | Schema | Built from |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | G1, tessellated | `DeviceModel3D` | `scpn.mif-liner-3d-model.v1` 1.0.0 | the library's `geometry` group |
 | G2, B-rep | `DeviceModelCAD` | `scpn.mif-liner-cad-model.v1` 1.0.0 | the library's `cad` group |
 
@@ -29,7 +29,7 @@ without a B-rep back-end.
 ## Units and frame
 
 | Quantity | Value |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the axis of the liner |
@@ -38,7 +38,7 @@ without a B-rep back-end.
 ## The bodies, in this order
 
 | Name | Role | Material token |
-|---|---|---|
+| --- | --- | --- |
 | `target_plasma` | `plasma` | `plasma` |
 | `liner_shell` | `liner` | `liner_metal` |
 | `return_conductor` | `conductor` | `return_conductor` |
